@@ -7,17 +7,23 @@
     <title>@yield('title', 'Laundry Berkah')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --navy: #172d35;
+            --navy: #192f38;
+            --navy-light: #25434b;
             --green: #52796f;
-            --green-light: #e9f1ed;
-            --bg: #f6f7f5;
-            --text: #24343a;
-            --muted: #849197;
-            --border: #e9edeb;
+            --green-dark: #3e6258;
+            --green-light: #eaf2ee;
+            --bg: #f5f7f6;
+            --white: #ffffff;
+            --text: #26383d;
+            --muted: #89989a;
+            --border: #e8eeeb;
+            --danger: #c65d5d;
+            --shadow: 0 4px 20px rgba(28, 54, 59, .045);
         }
 
         * {
@@ -30,17 +36,24 @@
             font-family: 'DM Sans', sans-serif;
             background: var(--bg);
             color: var(--text);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
         }
 
         /* SIDEBAR */
+
         .sidebar {
             position: fixed;
             top: 0;
             left: 0;
-            width: 250px;
+            width: 255px;
             height: 100vh;
             background: var(--navy);
-            padding: 30px 20px;
+            padding: 30px 19px 20px;
             display: flex;
             flex-direction: column;
             z-index: 100;
@@ -49,58 +62,72 @@
 
         .brand {
             color: white;
-            font: 800 16px 'Manrope', sans-serif;
-            padding: 0 10px 38px;
-            letter-spacing: .5px;
+            font: 800 19px 'Manrope', sans-serif;
+            padding: 0 12px 40px;
+            letter-spacing: .2px;
         }
 
         .brand small {
             display: block;
-            color: #9eb4ae;
-            font: 500 10px 'DM Sans', sans-serif;
-            letter-spacing: 2px;
+            color: #a4beb5;
+            font: 600 10px 'DM Sans', sans-serif;
+            letter-spacing: 2.4px;
             margin-top: 5px;
         }
 
         .nav-label {
-            color: #849b99;
+            color: #829d9c;
             font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            padding: 0 12px;
-            margin-bottom: 13px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            padding: 0 13px;
+            margin-bottom: 12px;
         }
 
         .menu {
-            display: block;
-            color: #b5c4c2;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #b8c9c6;
             text-decoration: none;
             padding: 13px 14px;
-            margin-bottom: 5px;
-            border-radius: 9px;
+            margin-bottom: 6px;
+            border-radius: 11px;
             font-size: 13px;
-            transition: .2s;
+            font-weight: 600;
+            transition: all .2s ease;
+        }
+
+        .menu-icon {
+            width: 21px;
+            text-align: center;
+            font-size: 16px;
         }
 
         .menu:hover,
         .menu.active {
-            background: #29464b;
+            background: var(--navy-light);
             color: white;
+        }
+
+        .menu.active {
+            box-shadow: inset 3px 0 #8ab7a3;
         }
 
         .sidebar-bottom {
             margin-top: auto;
-            border-top: 1px solid #385057;
-            padding: 17px 13px;
+            border-top: 1px solid #385159;
+            padding: 20px 13px 5px;
             color: #a8bcba;
             font-size: 11px;
-            line-height: 1.8;
+            line-height: 2;
         }
 
-        /* MAIN CONTENT */
+        /* MAIN */
+
         .main {
-            margin-left: 250px;
-            padding: 32px 42px;
+            margin-left: 255px;
+            padding: 35px 45px;
             min-height: 100vh;
         }
 
@@ -108,21 +135,35 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
+            gap: 20px;
+            margin-bottom: 32px;
         }
 
         .breadcrumb {
             color: var(--muted);
             font-size: 12px;
-            margin-bottom: 8px;
+            font-weight: 500;
+            margin-bottom: 7px;
         }
 
         h1, h2, h3 {
             font-family: 'Manrope', sans-serif;
+            color: var(--text);
+            line-height: 1.4;
         }
 
         h1 {
-            font-size: 25px;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        h2 {
+            font-size: 19px;
+        }
+
+        h3 {
+            font-size: 15px;
         }
 
         .subtitle {
@@ -134,18 +175,23 @@
         .profile {
             background: white;
             border: 1px solid var(--border);
-            padding: 11px 15px;
-            border-radius: 11px;
+            padding: 11px 17px;
+            border-radius: 12px;
             font-size: 12px;
             font-weight: 700;
+            white-space: nowrap;
+            box-shadow: var(--shadow);
         }
 
-        /* PANEL */
+        /* PANEL / CARD */
+
         .panel {
             background: white;
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 22px;
         }
 
         .panel-heading {
@@ -157,7 +203,7 @@
         }
 
         .panel-heading h2 {
-            font-size: 16px;
+            font-size: 17px;
         }
 
         .panel-heading p {
@@ -167,63 +213,87 @@
         }
 
         /* BUTTON */
+
         .btn {
             display: inline-flex;
             justify-content: center;
             align-items: center;
             gap: 7px;
-            padding: 11px 16px;
+            padding: 11px 17px;
             border: 0;
-            border-radius: 9px;
+            border-radius: 10px;
             background: var(--green);
             color: white;
             text-decoration: none;
+            font-family: inherit;
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
+            transition: all .2s ease;
         }
 
         .btn:hover {
-            opacity: .9;
+            background: var(--green-dark);
+            transform: translateY(-1px);
         }
 
         .btn-light {
-            background: #edf2ef;
-            color: #45675e;
+            background: var(--green-light);
+            color: var(--green-dark);
+        }
+
+        .btn-light:hover {
+            background: #dceae2;
+            color: var(--green-dark);
         }
 
         .btn-danger {
-            background: #fceaea;
+            background: #fff0ef;
             color: #b64e4e;
         }
 
+        .btn-danger:hover {
+            background: #f9dddd;
+            color: #a53d3d;
+        }
+
         .btn-small {
-            padding: 7px 10px;
+            padding: 7px 11px;
             font-size: 11px;
         }
 
         /* FORM */
+
         .search {
             display: flex;
-            gap: 9px;
+            gap: 10px;
             margin-bottom: 20px;
         }
 
         input,
-        textarea {
+        textarea,
+        select {
             width: 100%;
-            border: 1px solid #dfe6e2;
-            border-radius: 9px;
-            padding: 12px 13px;
+            border: 1px solid #e0e8e3;
+            border-radius: 10px;
+            padding: 12px 14px;
             font: 13px 'DM Sans', sans-serif;
+            color: var(--text);
             outline: none;
             background: white;
+            transition: .2s;
         }
 
         input:focus,
-        textarea:focus {
+        textarea:focus,
+        select:focus {
             border-color: var(--green);
-            box-shadow: 0 0 0 3px #52796f15;
+            box-shadow: 0 0 0 3px #52796f18;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #aab5b2;
         }
 
         label {
@@ -231,6 +301,7 @@
             font-size: 12px;
             font-weight: 700;
             margin-bottom: 8px;
+            color: #43575a;
         }
 
         .form-group {
@@ -238,13 +309,16 @@
         }
 
         textarea {
-            min-height: 100px;
+            min-height: 110px;
             resize: vertical;
         }
 
         /* TABLE */
+
         .table-wrap {
+            width: 100%;
             overflow-x: auto;
+            border-radius: 10px;
         }
 
         table {
@@ -255,17 +329,30 @@
 
         th {
             text-align: left;
-            padding: 14px 12px;
-            color: #899597;
+            padding: 15px 13px;
+            color: #82918f;
             font-size: 10px;
-            letter-spacing: .7px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            text-transform: uppercase;
             border-bottom: 1px solid var(--border);
+            background: #fafcfb;
+            white-space: nowrap;
         }
 
         td {
-            padding: 15px 12px;
+            padding: 16px 13px;
             font-size: 12px;
-            border-bottom: 1px solid #f0f2f1;
+            border-bottom: 1px solid #edf1ef;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: background .2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fbf9;
         }
 
         tr:last-child td {
@@ -282,25 +369,31 @@
 
         .actions {
             display: flex;
-            gap: 6px;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
         }
 
         /* ALERT */
+
         .alert {
-            padding: 13px 16px;
-            border-radius: 9px;
-            margin-bottom: 18px;
+            padding: 14px 17px;
+            border-radius: 11px;
+            margin-bottom: 20px;
             font-size: 12px;
+            border: 1px solid transparent;
         }
 
         .alert-success {
-            background: #e7f4eb;
+            background: #eaf6ed;
             color: #34734e;
+            border-color: #d5ebdc;
         }
 
         .alert-error {
-            background: #fceaea;
+            background: #fff0ef;
             color: #a84343;
+            border-color: #f5d9d7;
         }
 
         .error-text {
@@ -310,29 +403,80 @@
         }
 
         .pagination {
-            margin-top: 20px;
+            margin-top: 22px;
             font-size: 12px;
         }
 
+        /* REPORT AND STATISTICS */
+
+        .main h2 {
+            margin-bottom: 8px;
+        }
+
+        .main h3 {
+            margin-bottom: 8px;
+        }
+
+        .main p {
+            line-height: 1.7;
+        }
+
+        .main form {
+            margin-bottom: 20px;
+        }
+
+        .main button:not(.btn) {
+            font-family: inherit;
+        }
+
+        .main input[type="date"] {
+            min-height: 46px;
+        }
+
+        .main input[type="submit"] {
+            cursor: pointer;
+        }
+
+        .main ul {
+            padding-left: 20px;
+        }
+
         /* FOOTER */
+
         .footer {
             text-align: center;
             color: #a0aaa9;
-            font-size: 10px;
-            padding: 25px 0 5px;
+            font-size: 11px;
+            padding: 30px 0 8px;
         }
 
         /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .main {
+                padding: 28px 25px;
+            }
+
+            .sidebar {
+                width: 220px;
+            }
+
+            .main {
+                margin-left: 220px;
+            }
+        }
+
         @media(max-width: 700px) {
             .sidebar {
-                position: static;
+                position: relative;
                 width: 100%;
                 height: auto;
-                padding: 18px;
+                padding: 18px 15px;
             }
 
             .brand {
-                padding-bottom: 17px;
+                padding: 0 8px 18px;
+                font-size: 17px;
             }
 
             .nav-label,
@@ -340,14 +484,37 @@
                 display: none;
             }
 
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .menu {
+                padding: 10px 11px;
+                margin: 0;
+                font-size: 11px;
+                gap: 6px;
+            }
+
+            .menu-icon {
+                font-size: 13px;
+                width: auto;
+            }
+
             .main {
                 margin-left: 0;
-                padding: 22px 15px;
+                padding: 23px 15px;
             }
 
             .topbar {
                 gap: 10px;
                 align-items: flex-start;
+                margin-bottom: 23px;
+            }
+
+            h1 {
+                font-size: 22px;
             }
 
             .profile {
@@ -356,6 +523,7 @@
 
             .panel {
                 padding: 17px;
+                border-radius: 13px;
             }
 
             .panel-heading {
@@ -365,6 +533,10 @@
 
             .search {
                 flex-wrap: wrap;
+            }
+
+            .footer {
+                padding-top: 25px;
             }
         }
     </style>
@@ -382,40 +554,43 @@
 
         <div class="nav-label">MENU UTAMA</div>
 
-        <!-- DASHBOARD -->
-        <a href="{{ url('/dashboard') }}"
-           class="menu {{ request()->is('dashboard') ? 'active' : '' }}">
-            Dashboard
-        </a>
+        <nav>
+            <a href="{{ url('/dashboard') }}"
+               class="menu {{ request()->is('dashboard') ? 'active' : '' }}">
+                <span class="menu-icon">⌂</span>
+                Dashboard
+            </a>
 
-        <!-- PELANGGAN -->
-        <a href="{{ url('/pelanggan') }}"
-           class="menu {{ request()->is('pelanggan*') ? 'active' : '' }}">
-            Pelanggan
-        </a>
+            <a href="{{ url('/pelanggan') }}"
+               class="menu {{ request()->is('pelanggan*') ? 'active' : '' }}">
+                <span class="menu-icon">♙</span>
+                Pelanggan
+            </a>
 
-        <a href="{{ route('layanan.index') }}"
-   class="menu {{ request()->routeIs('layanan.*') ? 'active' : '' }}">
-    Layanan
-</a>
+            <a href="{{ route('layanan.index') }}"
+               class="menu {{ request()->routeIs('layanan.*') ? 'active' : '' }}">
+                <span class="menu-icon">✧</span>
+                Layanan
+            </a>
 
-        <!-- TRANSAKSI -->
-        <a href="{{ url('/transaksi') }}"
-           class="menu {{ request()->is('transaksi*') ? 'active' : '' }}">
-            Transaksi
-        </a>
+            <a href="{{ url('/transaksi') }}"
+               class="menu {{ request()->is('transaksi*') ? 'active' : '' }}">
+                <span class="menu-icon">▤</span>
+                Transaksi
+            </a>
 
-        <!-- PEMBAYARAN -->
-        <a href="{{ url('/pembayaran') }}"
-           class="menu {{ request()->is('pembayaran*') ? 'active' : '' }}">
-            Pembayaran
-        </a>
+            <a href="{{ url('/pembayaran') }}"
+               class="menu {{ request()->is('pembayaran*') ? 'active' : '' }}">
+                <span class="menu-icon">▣</span>
+                Pembayaran
+            </a>
 
-        <!-- LAPORAN -->
-        <a href="{{ url('/laporan') }}"
-           class="menu {{ request()->is('laporan*') ? 'active' : '' }}">
-            Laporan
-        </a>
+            <a href="{{ url('/laporan') }}"
+               class="menu {{ request()->is('laporan*') ? 'active' : '' }}">
+                <span class="menu-icon">▥</span>
+                Laporan
+            </a>
+        </nav>
 
         <div class="sidebar-bottom">
             Laundry Berkah<br>
@@ -451,7 +626,7 @@
         <!-- SUCCESS MESSAGE -->
         @if(session('success'))
             <div class="alert alert-success">
-                {{ session('success') }}
+                ✓ {{ session('success') }}
             </div>
         @endif
 
@@ -480,7 +655,7 @@
 
         <!-- FOOTER -->
         <footer class="footer">
-            © {{ date('Y') }} Laundry Berkah. All rights reserved.
+            &copy; {{ date('Y') }} Laundry Berkah. All rights reserved.
         </footer>
 
     </main>
